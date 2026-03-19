@@ -22,8 +22,5 @@ TARGET_RECOVERY_UI_MARGIN_HEIGHT := 126
 # Tap_to_wake
 TARGET_TAP_TO_WAKE_NODE := "/proc/touchpanel/double_tap_enable"
 
-# Bootctrl
-PRODUCT_SOONG_NAMESPACES += hardware/qcom-caf/bootctrl
-
 # Include the proprietary files BoardConfig.
 include vendor/realme/ferrari/BoardConfigVendor.mk
