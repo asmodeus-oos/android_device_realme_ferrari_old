@@ -73,6 +73,12 @@ PRODUCT_PACKAGES += \
     PixelDocumentsUIGoogleOverlay \
     UserLockscreenOverlay \
     PackageInstaller
+    
+# SEpolicy
+BOARD_SEPOLICY_DIRS += \
+    device/realme/ferrari/sepolicy \
+    device/realme/ferrari/sepolicy/private \
+    device/realme/ferrari/sepolicy/vendor
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
