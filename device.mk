@@ -68,6 +68,12 @@ PRODUCT_PACKAGES += \
     OPlusSettingsResTarget \
     OPlusSystemUIResTarget
 
+PRODUCT_PACKAGES += \
+    XZGallery \
+    PixelDocumentsUIGoogleOverlay \
+    UserLockscreenOverlay \
+    PackageInstaller
+
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
