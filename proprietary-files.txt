@@ -1,7 +1,11 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
 ## are from realme GT 2 Pro (RMX3301_14.0.0.801(EX01)).
 
-# ACDB
+# =============================================================================
+# ACDB - Audio Calibration Database
+# =============================================================================
+# Contains audio calibration data for different regions and modes (FTM, EU, etc.)
+# Used for audio tuning and configuration
 odm/etc/acdbdata/EU/acdb_cal.acdb
 odm/etc/acdbdata/FTM/acdb_cal.acdb
 odm/etc/acdbdata/FTM/workspaceFileXml.qwsp
@@ -10,7 +14,11 @@ odm/etc/acdbdata/VDF/acdb_cal.acdb
 odm/etc/acdbdata/Audio_Parameter_Version.txt
 odm/etc/acdbdata/acdb_cal.acdb
 
-# ADSP modules
+# =============================================================================
+# ADSP Modules - Audio DSP Libraries
+# =============================================================================
+# Qualcomm Audio DSP modules for AI processing, audio effects, and camera enhancements
+# Includes SNPE (Snapdragon Neural Processing Engine) and ArcSoft libraries
 odm/lib/rfsa/adsp/aiboost/libQnnHtpV69Skel.so
 odm/lib/rfsa/adsp/aiboost/libaiboostubwc_skel.so
 odm/lib/rfsa/adsp/capi_v3_oprec.so
@@ -46,11 +54,18 @@ odm/lib/rfsa/adsp/libvdblurless_4.6.10L_skel.so
 odm/lib/rfsa/adsp/libvdblurless_skel.so
 odm/lib/rfsa/adsp/libvdsuperphoto_skel.so
 
-# Audio firmware
+# =============================================================================
+# Audio Firmware - TFA98XX Amplifier
+# =============================================================================
+# Firmware and libraries for TFA98XX audio amplifier
 odm/firmware/tfa98xx.cnt
 odm/lib64/libtfa98xx.so
 
-# Audio LVACFS params
+# =============================================================================
+# Audio LVACFS Params - Live Visual Audio Focus System
+# =============================================================================
+# Audio zoom and focus parameters for 2-mic and 3-mic configurations
+# Used for directional audio recording and video audio focus
 odm/etc/lvacfs_params/2mic/LVACFS_Calibration360_2mic.dat
 odm/etc/lvacfs_params/2mic/LVACFS_Configuration.txt
 odm/etc/lvacfs_params/2mic/LVACFS_Parameter_ID10_MIC_VR.txt
@@ -88,7 +103,11 @@ odm/etc/lvacfs_params/3mic/audiozoom_3.txt
 odm/lib64/lib_lvacfs.so
 odm/lib64/liblvacfs_wrapper.so
 
-# Camera
+# =============================================================================
+# Camera - Configuration and Assets
+# =============================================================================
+# Camera configuration files, models, filters, and processing assets
+# Includes: 3D photo, ANC (Always Night Clear), filters, beauty modes, gestures
 odm/etc/camera/3dphoto/color_depth_inpaint.dlc
 odm/etc/camera/3dphoto/midas_small_ver9_fp16_gpu.dlc
 odm/etc/camera/aicolor/duallut_background.bmp
@@ -1189,7 +1208,10 @@ vendor/lib64/vendor.oplus.hardware.sendextcamcmd-V2-ndk_platform.so
 vendor/lib64/vendor.qti.hardware.camera.aon@1.0-service-impl.so
 vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so
 
-# Camera firmware
+# =============================================================================
+# Camera Firmware
+# =============================================================================
+# Image Signal Processor (ISP) firmware for camera processing
 vendor/firmware/CAMERA_ICP.b00
 vendor/firmware/CAMERA_ICP.b01
 vendor/firmware/CAMERA_ICP.b02
@@ -1217,14 +1239,20 @@ vendor/firmware/CAMERA_ICP.mdt
 vendor/firmware/CAMERA_ICP_170.elf
 vendor/firmware/CAMERA_ICP_480.elf
 
-# ESE
+# =============================================================================
+# ESE - Embedded Secure Element Power Manager
+# =============================================================================
+# Secure element power management service and libraries
 odm/bin/hw/vendor.qti.esepowermanager@1.1-service
 odm/etc/init/vendor.qti.esepowermanager@1.1-service.rc
 odm/lib64/hw/vendor.qti.esepowermanager@1.1-impl.so
 odm/lib64/vendor.qti.esepowermanager@1.0.so
 odm/lib64/vendor.qti.esepowermanager@1.1.so
 
-# EVA firmware
+# =============================================================================
+# EVA Firmware - Eye Visual Assistant
+# =============================================================================
+# Computer vision and image processing firmware
 vendor/firmware/evass-lt-21.b00
 vendor/firmware/evass-lt-21.b01
 vendor/firmware/evass-lt-21.b02
@@ -1280,14 +1308,35 @@ vendor/firmware/evautil64.b07
 vendor/firmware/evautil64.b08
 vendor/firmware/evautil64.mdt
 
-# Fingerprint
+# =============================================================================
+# Fingerprint - Biometric Authentication
+# =============================================================================
+# Goodix fingerprint sensor HAL and firmware
 odm/bin/hw/vendor.oplus.hardware.biometrics.fingerprint@2.1-service
 odm/bin/init.oplus.fingerprints.sh
+odm/etc/fingerprint.json
+odm/etc/permissions/oplus.fingerprint.unlock_without_icon.xml
+odm/init.oplus.fingerprints.rc
 odm/etc/init/vendor.oplus.hardware.biometrics.fingerprint@2.1-service.rc
 odm/etc/vintf/manifest/manifest_oplus_fingerprint.xml
+odm/etc/vintf/manifest/manifest_oplus_face.xml
+
+# Goodix Fingerprint HAL Implementations (64-bit)
+odm/lib64/hw/fingerprint.goodix_G2.default.so
+odm/lib64/hw/fingerprint.goodix_G3.default.so
+odm/lib64/hw/fingerprint.goodix_G5.default.so
+odm/lib64/hw/fingerprint.goodix_G6.default.so
 odm/lib64/hw/fingerprint.goodix_G7.default.so
+odm/lib64/hw/fpsensor_fingerprint.default.so
+odm/lib64/hw/sidefp_fingerprint.default.so
+odm/lib64/android.hardware.biometrics.common-V1-ndk_platform.so
+odm/lib64/anc.capacitive.hal.so
 odm/lib64/anc.hal.so
 odm/lib64/libTeeClient.so
+odm/lib64/libgf_hal_G2.so
+odm/lib64/libgf_hal_G3.so
+odm/lib64/libgf_hal_G5.so
+odm/lib64/libgf_hal_G6.so
 odm/lib64/libgf_hal_G7.so
 odm/lib64/vendor.oplus.hardware.commondcs-V1-ndk_platform.so
 odm/vendor/firmware/goodixfp.b00
@@ -1300,7 +1349,38 @@ odm/vendor/firmware/goodixfp.b06
 odm/vendor/firmware/goodixfp.b07
 odm/vendor/firmware/goodixfp.mdt
 
-# Graphics (Adreno firmware)
+# Goodix Fingerprint HAL Implementations (32-bit)
+odm/lib/hw/fingerprint.goodix_G2.default.so
+odm/lib/hw/fingerprint.goodix_G3.default.so
+odm/lib/hw/fingerprint.goodix_G5.default.so
+odm/lib/hw/fingerprint.goodix_G6.default.so
+odm/lib/hw/fingerprint.goodix_G7.default.so
+odm/lib/android.hardware.biometrics.common-V1-ndk_platform.so
+odm/lib/libgf_hal_G2.so
+odm/lib/libgf_hal_G3.so
+odm/lib/libgf_hal_G5.so
+odm/lib/libgf_hal_G6.so
+odm/lib/libgf_hal_G7.so
+odm/lib/vendor.oplus.hardware.commondcs-V1-ndk_platform.so
+
+# Qualcomm Fingerprint Daemon & Libraries
+vendor/bin/hw/qfp-daemon
+vendor/etc/permissions/qti_fingerprint_interface.xml
+vendor/lib/vendor.qti.hardware.fingerprint@1.0.so
+vendor/lib64/libqfp-service.so
+vendor/lib64/vendor.qti.hardware.fingerprint@1.0.so
+vendor/lib64/vendor.oplus.hardware.osense.client-V1-ndk_platform.so
+vendor/lib/vendor.oplus.hardware.osense.client-V1-ndk_platform.so
+vendor/lib64/android.hardware.biometrics.fingerprint-V1-ndk_platform.so
+
+# Keymaster Interfaces
+odm/lib/android.hardware.keymaster-V3-ndk_platform.so
+odm/lib64/android.hardware.keymaster-V3-ndk_platform.so
+
+# =============================================================================
+# Graphics - Adreno GPU Firmware
+# =============================================================================
+# Adreno GPU firmware and shader binaries (a730 = Adreno 730)
 vendor/firmware/a730_sqe.fw
 vendor/firmware/a730_zap.b00
 vendor/firmware/a730_zap.b01
@@ -1313,7 +1393,10 @@ vendor/gpu/kbc/sequence_manifest.bin
 vendor/gpu/kbc/unified_kbcs_64.bin
 vendor/gpu/kbc/unified_ksqs.bin
 
-# Iris
+# =============================================================================
+# Iris - Display Enhancement
+# =============================================================================
+# Iris display processing for color enhancement and panel calibration
 odm/etc/inparm/irissoft/inParm.lst
 odm/etc/inparm/irissoft/inParm1.txt
 odm/etc/inparm/irissoft/inParm10.txt
@@ -1344,17 +1427,27 @@ odm/etc/irissoft_samsung_S6E3HC3_dsc_cmd_mode_panel.xml
 odm/etc/irissoft_samsung_S6E3HC3_dsc_cmd_mode_panel_21631.fw|eba04e983c770eeacb81746eb32ab1785396f645
 odm/etc/irissoft_samsung_S6E3HC3_dsc_cmd_mode_panel_21631.xml
 
-# NFC
+# =============================================================================
+# NFC - Near Field Communication
+# =============================================================================
+# NXP SN100U NFC controller firmware and configuration
 odm/etc/nfc/libnfc-mtp-SN100.conf_216AC:vendor/etc/libnfc-nxp.conf
 odm/etc/nfc/libnfc-nci.conf_216AC:vendor/etc/libnfc-nci.conf
 odm/etc/nfc/sn100u.bin_sn100t_fw_01_10_68:vendor/firmware/sn100u.bin
 
-# Secure element
+# =============================================================================
+# Secure Element
+# =============================================================================
+# Hardware security module for secure payments and authentication
 odm/bin/hw/vendor.qti.secure_element@1.2-service
 odm/etc/init/vendor.qti.secure_element@1.2-service.rc
 odm/lib64/android.hardware.secure_element@1.0-impl.so
 
-# Sensors
+# =============================================================================
+# Sensors - Sensor Configuration
+# =============================================================================
+# Sensor HAL configuration files for various sensors
+# Includes: gyro, accelerometer, ALS (ambient light), proximity, barometer
 odm/etc/sensor/config/lux_aod.json
 odm/etc/sensor/config/sns_gyro_cal.json
 odm/etc/sensor/config/waipio_qrd_ak0991x.json
@@ -1365,7 +1458,10 @@ odm/etc/sensor/config/waipio_qrd_ois_system.json
 odm/etc/sensor/config/waipio_qrd_sx933x_0.json
 odm/etc/sensor/sensor_config.json
 
-# WiFi
+# =============================================================================
+# WiFi - Wireless Connectivity
+# =============================================================================
+# WiFi firmware, regulatory database, and configuration files
 odm/etc/wifi/bdwlan.elf
 odm/etc/wifi/bdwlang.elf
 odm/etc/wifi/bin_version
