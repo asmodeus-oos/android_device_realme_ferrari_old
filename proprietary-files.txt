@@ -59,6 +59,7 @@ odm/lib/rfsa/adsp/libvdsuperphoto_skel.so
 # =============================================================================
 # Firmware and libraries for TFA98XX audio amplifier
 odm/firmware/tfa98xx.cnt
+odm/lib/libtfa98xx.so
 odm/lib64/libtfa98xx.so
 
 # =============================================================================
@@ -100,6 +101,8 @@ odm/etc/lvacfs_params/3mic/LVACFS_Parameter_3mic_zoom.txt
 odm/etc/lvacfs_params/3mic/audiozoom_1.txt
 odm/etc/lvacfs_params/3mic/audiozoom_2.txt
 odm/etc/lvacfs_params/3mic/audiozoom_3.txt
+odm/lib/lib_lvacfs.so
+odm/lib/liblvacfs_wrapper.so
 odm/lib64/lib_lvacfs.so
 odm/lib64/liblvacfs_wrapper.so
 
