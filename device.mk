@@ -88,9 +88,9 @@ PRODUCT_SOONG_NAMESPACES += \
 $(call inherit-product, device/oneplus/sm8450-common/common.mk)
 
 # Display defaults
-# Keep ferrari on its highest advertised refresh bucket by default.
+# Allow LTPO-style fallback to 60 Hz when the workload does not need 120 Hz.
 $(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
-$(call soong_config_set,surfaceflinger,frame_rate_category_min,120)
+$(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
 
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/realme/ferrari/ferrari-vendor.mk)
