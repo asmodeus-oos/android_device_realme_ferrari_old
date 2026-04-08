@@ -18,6 +18,38 @@
             <nits>2.0</nits>
         </point>
         <point>
+            <value>0.02</value>
+            <nits>6.0</nits>
+        </point>
+        <point>
+            <value>0.05</value>
+            <nits>18.0</nits>
+        </point>
+        <point>
+            <value>0.10</value>
+            <nits>45.0</nits>
+        </point>
+        <point>
+            <value>0.20</value>
+            <nits>110.0</nits>
+        </point>
+        <point>
+            <value>0.35</value>
+            <nits>220.0</nits>
+        </point>
+        <point>
+            <value>0.50036665851</value>
+            <nits>400.0</nits>
+        </point>
+        <point>
+            <value>0.65</value>
+            <nits>520.0</nits>
+        </point>
+        <point>
+            <value>0.82</value>
+            <nits>680.0</nits>
+        </point>
+        <point>
             <value>1.0</value>
             <nits>800.0</nits>
         </point>
@@ -37,15 +69,27 @@
                 <hdrRatio>8.000</hdrRatio>
             </point>
             <point>
+                <sdrNits>50.000</sdrNits>
+                <hdrRatio>6.000</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>150.000</sdrNits>
+                <hdrRatio>3.500</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>300.000</sdrNits>
+                <hdrRatio>2.200</hdrRatio>
+            </point>
+            <point>
                 <sdrNits>500.000</sdrNits>
                 <hdrRatio>1.5</hdrRatio>
             </point>
         </sdrHdrRatioMap>
     </highBrightnessMode>
-    <screenBrightnessRampFastDecrease>0.06</screenBrightnessRampFastDecrease>
-    <screenBrightnessRampFastIncrease>0.06</screenBrightnessRampFastIncrease>
-    <screenBrightnessRampSlowDecrease>0.04</screenBrightnessRampSlowDecrease>
-    <screenBrightnessRampSlowIncrease>0.04</screenBrightnessRampSlowIncrease>
-    <screenBrightnessRampIncreaseMaxMillis>3000</screenBrightnessRampIncreaseMaxMillis>
-    <screenBrightnessRampDecreaseMaxMillis>3000</screenBrightnessRampDecreaseMaxMillis>
+    <screenBrightnessRampFastDecrease>0.08</screenBrightnessRampFastDecrease>
+    <screenBrightnessRampFastIncrease>0.08</screenBrightnessRampFastIncrease>
+    <screenBrightnessRampSlowDecrease>0.05</screenBrightnessRampSlowDecrease>
+    <screenBrightnessRampSlowIncrease>0.05</screenBrightnessRampSlowIncrease>
+    <screenBrightnessRampIncreaseMaxMillis>2000</screenBrightnessRampIncreaseMaxMillis>
+    <screenBrightnessRampDecreaseMaxMillis>2400</screenBrightnessRampDecreaseMaxMillis>
 </displayConfiguration>

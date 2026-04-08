@@ -87,5 +87,10 @@ PRODUCT_SOONG_NAMESPACES += \
 # Inherit from the common OEM chipset makefile.
 $(call inherit-product, device/oneplus/sm8450-common/common.mk)
 
+# Display defaults
+# Keep ferrari on its highest advertised refresh bucket by default.
+$(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
+$(call soong_config_set,surfaceflinger,frame_rate_category_min,120)
+
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/realme/ferrari/ferrari-vendor.mk)
