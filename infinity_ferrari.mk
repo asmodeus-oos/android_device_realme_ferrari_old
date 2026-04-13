@@ -12,9 +12,9 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/realme/ferrari/device.mk)
 
 # Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+$(call inherit-product, vendor/infinity/config/common_full_phone.mk)
 
-PRODUCT_NAME := lineage_ferrari
+PRODUCT_NAME := infinity_ferrari
 PRODUCT_DEVICE := ferrari
 PRODUCT_MANUFACTURER := realme
 PRODUCT_BRAND := realme
@@ -27,6 +27,8 @@ TARGET_EXCLUDES_AUDIOFX := true
 WITH_SU := true
 TARGET_BOOT_ANIMATION_RES := 1080
 TARGET_HAS_UDFPS := true
+INFINITY_MAINTAINER := "Asmodeus-OOS"
+WITH_GAPPS := false
 
 PRODUCT_GMS_CLIENTID_BASE := android-oppo
 
