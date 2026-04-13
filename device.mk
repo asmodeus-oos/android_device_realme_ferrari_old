@@ -94,3 +94,6 @@ $(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
 
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/realme/ferrari/ferrari-vendor.mk)
+
+# Camera
+$(call inherit-product-if-exists, vendor/oplus/camera/opluscamera.mk)

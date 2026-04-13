@@ -2,8 +2,10 @@
 bluetooth.device.default_name=realme GT 2 Pro
 
 # Graphics
-ro.surface_flinger.set_idle_timer_ms=250
-ro.surface_flinger.set_touch_timer_ms=300
+ro.surface_flinger.set_idle_timer_ms=0
+ro.surface_flinger.set_touch_timer_ms=0
+ro.surface_flinger.use_context_prioritize=true
+debug.sf.frame_rate_multiple_threshold=120
 
 # Radio
 persist.radio.multisim.config=dsds
