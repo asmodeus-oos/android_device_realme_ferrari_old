@@ -66,7 +66,12 @@ PRODUCT_PACKAGES += \
     OPlusFrameworksResTarget \
     OPlusSettingsProviderResTarget \
     OPlusSettingsResTarget \
-    OPlusSystemUIResTarget
+    OPlusSystemUIResTarget \
+    libMegviiFacepp_defaults \
+    libMegviiFacepp-0.5.2 \
+    libMegviiBeautyBody \
+    libmegface \
+    libmegskeleton
 
 PRODUCT_PACKAGES += \
     XZGallery \
