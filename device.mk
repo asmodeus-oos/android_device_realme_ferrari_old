@@ -93,9 +93,9 @@ PRODUCT_SOONG_NAMESPACES += \
 $(call inherit-product, device/oneplus/sm8450-common/common.mk)
 
 # Display defaults
-# Allow LTPO-style fallback to 60 Hz when the workload does not need 120 Hz.
+# Prefer the panel's 120 Hz class while keeping 90 Hz as the lower high-refresh bucket.
 $(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
-$(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
+$(call soong_config_set,surfaceflinger,frame_rate_category_min,90)
 
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/realme/ferrari/ferrari-vendor.mk)
