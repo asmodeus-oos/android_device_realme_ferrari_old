@@ -30,6 +30,10 @@ TARGET_SCREEN_WIDTH := 1440
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630946358012694401.xml
 
+# Key layout
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/keylayout/synaptics-s3908.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/synaptics-s3908.kl
+
 $(call soong_config_set_bool,qtidisplay,oplus_udfps,true)
 $(call soong_config_set,qtidisplay,pxlw_vendor_namespace,vendor/oneplus/sm8450-common)
 
