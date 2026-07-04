@@ -388,4 +388,13 @@
         <item>114</item>  <!-- <item>sensorRadius</item> -->
     </integer-array>
 
+    <array name="config_screenBrightnessNits">
+        <item>2.0</item>
+        <item>502.0</item>
+    </array>
+    <integer-array name="config_screenBrightnessBacklight">
+        <item>1</item>
+        <item>255</item>
+    </integer-array>
+
 </resources>
