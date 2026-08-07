@@ -145,6 +145,7 @@ odm/etc/camera/config/oplus_camera_config
 odm/etc/camera/config/oplus_preview_decision_params.json
 odm/etc/camera/config/s5kjn1sq03
 odm/etc/camera/config/video_beauty_default_config
+my_product/lib64/libsingle_camera_bokeh_native.so:vendor/lib64/libsingle_camera_bokeh_native.so
 odm/etc/camera/darksight/darksight_main.bin
 odm/etc/camera/darksight/darksight_ultrawide.bin
 odm/etc/camera/fb_model/000.png
