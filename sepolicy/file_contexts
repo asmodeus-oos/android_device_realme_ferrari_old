@@ -9,13 +9,6 @@
 /sys/class/kgsl/kgsl-3d0(/.*)?               u:object_r:sysfs_gpu:s0
 
 ############################################
-# Fingerprint
-############################################
-
-/data/vendor/goodix(/.*)?                    u:object_r:fingerprint_vendor_data_file:s0
-/mnt/vendor/persist/goodix(/.*)?             u:object_r:vendor_persist_fingerprint_file:s0
-
-############################################
 # Init
 ############################################
 
