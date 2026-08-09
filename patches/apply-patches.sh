@@ -98,7 +98,24 @@ apply_patches \
     "hardware/qcom-caf/sm8450/display" \
     "Display HAL (UDFPS mask + Pixelworks iris)"
 
+# 5. Private Signing Keys Initialization
+if [ ! -d "vendor/lineage-priv/keys" ]; then
+    echo ""
+    echo "=== Cloning vendor/lineage-priv/keys ==="
+    git clone https://github.com/asmodeus-oos/android_vendor_lineage-priv_keys.git vendor/lineage-priv/keys
+fi
+
+if [ -f "vendor/lineage-priv/keys/gen_keys.py" ]; then
+    echo ""
+    echo "=== Generating private signing keys (gen_keys.py) ==="
+    cd "vendor/lineage-priv/keys"
+    chmod +x gen_keys.py
+    python3 gen_keys.py 2>/dev/null || ./gen_keys.py
+    cd "$OLDPWD"
+fi
+
 echo ""
 echo "╔══════════════════════════════════════════════════════════════╗"
-echo "║  All patches applied successfully!                          ║"
+echo "║  All patches & signing keys applied successfully!           ║"
 echo "╚══════════════════════════════════════════════════════════════╝"
+
