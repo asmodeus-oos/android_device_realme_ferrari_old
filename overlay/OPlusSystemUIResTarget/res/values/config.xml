@@ -13,4 +13,26 @@
          dual-layer defense against brightness spikes. -->
     <bool name="config_udfpsFrameworkDimming">true</bool>
 
+    <!-- UDFPS Dimming Brightness to Alpha LUT array for OPlus / Realme SM8450 panel -->
+    <string-array name="config_udfpsDimmingBrightnessAlphaArray" translatable="false">
+        <item>0, 255</item>
+        <item>1, 245</item>
+        <item>2, 235</item>
+        <item>3, 225</item>
+        <item>4, 215</item>
+        <item>6, 205</item>
+        <item>8, 195</item>
+        <item>10, 185</item>
+        <item>15, 170</item>
+        <item>20, 155</item>
+        <item>30, 135</item>
+        <item>45, 115</item>
+        <item>70, 90</item>
+        <item>100, 70</item>
+        <item>150, 45</item>
+        <item>200, 25</item>
+        <item>255, 0</item>
+    </string-array>
+
+
 </resources>
