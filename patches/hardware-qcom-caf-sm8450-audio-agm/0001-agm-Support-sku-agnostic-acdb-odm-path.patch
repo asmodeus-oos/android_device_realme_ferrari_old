@@ -1,0 +1,46 @@
+From 5fd99799d9f4b07119f1aef52554de2392b9244b Mon Sep 17 00:00:00 2001
+From: pjgowtham <pjgowtham@gmail.com>
+Date: Fri, 31 Jan 2025 08:12:59 +0530
+Subject: [PATCH] agm: Support sku agnostic acdb odm path
+
+Oplus ships two sku specific ACDB directories with one in vendor
+and the other one in ODM. This patch ensures that it prefers the
+device_specific/ODM ones if they exist. This way we can also prevent
+the wrong ones from being loaded.
+
+Change-Id: I40798b5720a22a3533ca5c6692e0dafd3f11aac2
+---
+
+diff --git a/service/src/graph.c b/service/src/graph.c
+index 9dc6153..b850d8e 100644
+--- a/service/src/graph.c
++++ b/service/src/graph.c
+@@ -74,6 +74,7 @@
+ #include <agm/graph_module.h>
+ #include <agm/metadata.h>
+ #include <agm/utils.h>
++#include <sys/stat.h>
+ 
+ #ifdef DYNAMIC_LOG_ENABLED
+ #include <log_xml_parser.h>
+@@ -346,6 +347,8 @@
+     const char *delta_file_path;
+     char file_path_extn[FILE_PATH_EXTN_MAX_SIZE] = {0};
+     bool snd_card_found = false;
++    const char *odm_acdb_path = "/odm/etc/acdbdata";
++    struct stat st = {0};
+ 
+ #ifndef ACDB_PATH
+ #  error "Define -DACDB_PATH="PATH" in the makefile to compile"
+@@ -364,6 +367,11 @@
+         ret = -ENOENT;
+         goto err;
+     }
++
++    if (stat(odm_acdb_path, &st) == 0 && S_ISDIR(st.st_mode)) {
++        snprintf(acdb_path, ACDB_PATH_MAX_LENGTH, "%s", odm_acdb_path);
++    }
++
+     AGM_LOGI("acdb file path: %s\n", acdb_path);
+ 
+     ret = get_acdb_files_from_directory(acdb_path, &acdb_files);

@@ -1,47 +1,104 @@
 #!/bin/bash
 #
-# Apply UDFPS framework patches to frameworks/base
+# Apply all device patches to LineageOS source tree
 #
 # Usage: Run from your LineageOS source root after repo sync
 #   bash device/realme/ferrari/patches/apply-patches.sh
 #
-# These patches fix the full-screen brightness spike when pressing the
-# under-display fingerprint sensor on lockscreen and AOD.
+# Patches:
+#   frameworks/base                          - UDFPS dim layer fixes (3 patches)
+#   hardware/qcom-caf/sm8450/audio/agm      - AGM sku-agnostic ACDB path (1 patch)
+#   hardware/qcom-caf/sm8450-6.6/audio/agm  - AGM sku-agnostic ACDB path (same patch, 6.6 tree)
+#   hardware/qcom-caf/sm8450/display        - UDFPS FINGERPRINT_MASK + Pixelworks iris (3 patches)
 #
 
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PATCHES_DIR="$SCRIPT_DIR/frameworks-base"
-TARGET_DIR="frameworks/base"
 
-if [ ! -d "$TARGET_DIR" ]; then
+apply_patches() {
+    local patch_dir="$1"
+    local target_dir="$2"
+    local label="$3"
+
+    if [ ! -d "$patch_dir" ]; then
+        return
+    fi
+
+    # Count patches
+    local count=$(ls "$patch_dir"/*.patch 2>/dev/null | wc -l)
+    if [ "$count" -eq 0 ]; then
+        return
+    fi
+
+    if [ ! -d "$target_dir" ]; then
+        echo "  WARN: $target_dir does not exist, skipping $label"
+        return
+    fi
+
+    echo ""
+    echo "=== $label ($count patches) → $target_dir ==="
+
+    cd "$target_dir"
+
+    local applied=0
+    local skipped=0
+
+    for patch in "$patch_dir"/*.patch; do
+        local patch_name="$(basename "$patch")"
+
+        # Check if already applied by testing reverse application
+        if git apply --reverse --check "$patch" 2>/dev/null; then
+            echo "  SKIP (already applied): $patch_name"
+            skipped=$((skipped + 1))
+            continue
+        fi
+
+        echo "  APPLYING: $patch_name"
+        git am --3way "$patch"
+        applied=$((applied + 1))
+    done
+
+    echo "  Done: $applied applied, $skipped skipped"
+    cd "$OLDPWD"
+}
+
+# Validate we're in the source root
+if [ ! -d "frameworks/base" ] && [ ! -d "hardware" ]; then
     echo "ERROR: Run this script from the LineageOS source root"
-    echo "  Expected: $TARGET_DIR to exist"
+    echo "  Expected: frameworks/base and/or hardware/ to exist"
     exit 1
 fi
 
-echo "=== Applying UDFPS framework patches to $TARGET_DIR ==="
+echo "╔══════════════════════════════════════════════════════════════╗"
+echo "║  Ferrari (RMX3301) — Applying device patches                ║"
+echo "╚══════════════════════════════════════════════════════════════╝"
 
-cd "$TARGET_DIR"
+# 1. frameworks/base — UDFPS dimming fixes
+apply_patches \
+    "$SCRIPT_DIR/frameworks-base" \
+    "frameworks/base" \
+    "UDFPS framework dimming fixes"
 
-applied=0
-skipped=0
+# 2. AGM audio — sku-agnostic ACDB path (5.10 kernel tree)
+apply_patches \
+    "$SCRIPT_DIR/hardware-qcom-caf-sm8450-audio-agm" \
+    "hardware/qcom-caf/sm8450/audio/agm" \
+    "AGM audio (sm8450 5.10)"
 
-for patch in "$PATCHES_DIR"/*.patch; do
-    patch_name="$(basename "$patch")"
+# 3. AGM audio — same patch for 6.6 kernel tree
+apply_patches \
+    "$SCRIPT_DIR/hardware-qcom-caf-sm8450-audio-agm" \
+    "hardware/qcom-caf/sm8450-6.6/audio/agm" \
+    "AGM audio (sm8450 6.6)"
 
-    # Check if already applied by testing reverse application
-    if git apply --reverse --check "$patch" 2>/dev/null; then
-        echo "  SKIP (already applied): $patch_name"
-        skipped=$((skipped + 1))
-        continue
-    fi
-
-    echo "  APPLYING: $patch_name"
-    git am --3way "$patch"
-    applied=$((applied + 1))
-done
+# 4. Display HAL — UDFPS FINGERPRINT_MASK + Pixelworks iris
+apply_patches \
+    "$SCRIPT_DIR/hardware-qcom-display" \
+    "hardware/qcom-caf/sm8450/display" \
+    "Display HAL (UDFPS mask + Pixelworks iris)"
 
 echo ""
-echo "=== Done: $applied applied, $skipped skipped ==="
+echo "╔══════════════════════════════════════════════════════════════╗"
+echo "║  All patches applied successfully!                          ║"
+echo "╚══════════════════════════════════════════════════════════════╝"
