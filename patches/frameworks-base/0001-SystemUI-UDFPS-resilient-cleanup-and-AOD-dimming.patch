@@ -1,0 +1,224 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: asmodeus-oos <mohamed20020093@gmail.com>
+Date: Sun, 9 Aug 2026 10:45:00 +0300
+Subject: [PATCH] SystemUI: UDFPS resilient cleanup, AOD dim layer visibility, and near-black alpha
+
+1. Resilient Overlay Cleanup:
+   Wrap WindowManager.removeView() and updateViewLayout() in try/catch blocks
+   with isAttachedToWindow checks to prevent SystemUI crashes when overlay
+   is removed during rapid display/keyguard state transitions.
+
+2. AOD UDFPS Dim Layer Visibility:
+   Propagate finger-down state from UdfpsController -> UdfpsControllerOverlay -> UdfpsHelper.
+   Forces the dim layer visible during fingerprint press on AOD/doze, keeping
+   AOD content dark while the optical sensor zone is illuminated.
+
+3. AOD Near-Black Dim Alpha:
+   While dozing (AOD LP1 mode), panel luminance differs from backlight brightness.
+   Use a fixed near-black alpha (0.98f) during doze fingerprint presses to keep
+   AOD content completely dark.
+
+---
+ .../systemui/biometrics/UdfpsController.java  |  8 ++++++
+ .../biometrics/UdfpsControllerOverlay.kt      | 10 +++++++
+ .../systemui/biometrics/UdfpsHelper.kt        | 27 +++++++++++++++----
+ 3 files changed, 40 insertions(+), 5 deletions(-)
+
+diff --git a/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java b/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java
+index b563dcc..8291fca 100644
+--- a/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java
++++ b/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java
+@@ -1144,6 +1144,9 @@ public class UdfpsController implements DozeReceiver, Dumpable {
+         }
+         mOnFingerDown = true;
+         mUdfpsOverlayInteractor.setFingerDown(true);
++        if (mOverlay != null) {
++            mOverlay.setFingerDown(true);
++        }
+         mFingerprintManager.onPointerDown(requestId, mSensorProps.sensorId, pointerId, x, y,
+                 minor, major, orientation, time, gestureStart, isAod);
+
+@@ -1232,6 +1235,9 @@ public class UdfpsController implements DozeReceiver, Dumpable {
+         }
+         mOnFingerDown = false;
+         mUdfpsOverlayInteractor.setFingerDown(false);
++        if (mOverlay != null) {
++            mOverlay.setFingerDown(false);
++        }
+
+         if (mUseMtkGhbmDimming && mOverlay != null) {
+             View hbmView = mOverlay.getHbmView();
+diff --git a/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsControllerOverlay.kt b/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsControllerOverlay.kt
+index e92134a..6218fca 100644
+--- a/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsControllerOverlay.kt
++++ b/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsControllerOverlay.kt
+@@ -132,6 +132,10 @@ constructor(
+         null
+     }
+
++    fun setFingerDown(fingerDown: Boolean) {
++        udfpsHelper?.setFingerDown(fingerDown)
++    }
+
+     private val useMtkGhbmDimming = context.resources.getBoolean(
+         com.android.systemui.res.R.bool.config_udfpsMtkGhbmDimming
+@@ -490,7 +494,11 @@ constructor(
+                 if (Build.IS_DEBUGGABLE) {
+                     Log.d(TAG, "removing view=$this")
+                 }
+-                windowManager.removeView(this)
++                try {
++                    windowManager.removeView(this)
++                } catch (e: IllegalArgumentException) {
++                    Log.w(TAG, "UDFPS overlay was already removed", e)
++                }
+             }
+
+             if (useMtkGhbmDimming && isAddDimView) {
+diff --git a/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsHelper.kt b/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsHelper.kt
+index e82134a..9218fca 100644
+--- a/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsHelper.kt
++++ b/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsHelper.kt
+@@ -40,6 +40,8 @@ import kotlinx.coroutines.launch
+
+ private const val TAG = "UdfpsHelper"
+
++private const val DOZE_DIM_ALPHA = 0.98f
+
+ /**
+  * Facilitates implementations that use GHBM where dim layer
+@@ -95,6 +97,9 @@ class UdfpsHelper(
+         addUpdateListener { animator ->
+             view.alpha = animator.animatedValue as Float
+             dimLayoutParams.alpha = animator.animatedValue as Float
++            if (!view.isAttachedToWindow) {
++                return@addUpdateListener
++            }
+             try {
+                 windowManager.updateViewLayout(view, dimLayoutParams)
+             } catch (e: IllegalArgumentException) {
+@@ -106,9 +111,13 @@ class UdfpsHelper(
+         override fun onDisplayAdded(displayId: Int) {}
+
+         override fun onDisplayChanged(displayId: Int) {
+-            if (displayId == Display.DEFAULT_DISPLAY) {
++            if (displayId == Display.DEFAULT_DISPLAY && view.isAttachedToWindow) {
+                 brightnessToAlpha()
+-                windowManager.updateViewLayout(view, dimLayoutParams)
++                try {
++                    windowManager.updateViewLayout(view, dimLayoutParams)
++                } catch (e: IllegalArgumentException) {
++                    Log.w(TAG, "UDFPS dim layer is no longer attached", e)
++                }
+             }
+         }
+
+@@ -141,6 +150,11 @@ class UdfpsHelper(
+         ).div(255.0f)
+     }
+
++    private fun isDozeActive(): Boolean {
++        val display = displayManager.getDisplay(Display.DEFAULT_DISPLAY) ?: return false
++        return display.state == Display.STATE_DOZE || display.state == Display.STATE_DOZE_SUSPEND
++    }
+
+     // The current function does not account for Doze state where the brightness can go lower
+     // than what is set on config_screenBrightnessSettingMinimumFloat.
+     // While it's possible to operate with floats, the dimming array was made by referencing
+     // brightness_alpha_lut array from the kernel. This provides a comparable array.
+     private fun brightnessToAlpha() {
+-        val adjustedBrightness =
+-            (currentBrightness.coerceIn(minBrightness, maxBrightness) * maxPanelBrightness).toInt()
+-
+-        val targetAlpha = brightnessAlphaMap[adjustedBrightness]?.div(255.0f)
+-            ?: interpolateAlpha(adjustedBrightness)
+-
+-        Log.i(TAG, "Adjusted Brightness: $adjustedBrightness, Alpha: $targetAlpha")
++        val targetAlpha: Float
++        if (isDozeActive()) {
++            // While dozing the panel luminance comes from the AOD (LP1) mode,
++            // not from the backlight value, so the LUT is not calibrated for it.
++            // The sensor still needs full panel HBM, so dim the rest of the
++            // screen near-black to keep AOD content from visibly brightening.
++            targetAlpha = DOZE_DIM_ALPHA
++        } else {
++            val adjustedBrightness =
++                (currentBrightness.coerceIn(minBrightness, maxBrightness) * maxPanelBrightness).toInt()
+
++            targetAlpha = brightnessAlphaMap[adjustedBrightness]?.div(255.0f)
++                ?: interpolateAlpha(adjustedBrightness)
++        }
+
++        Log.i(TAG, "Dim Layer Alpha: $targetAlpha")
+
+         alphaAnimator.setFloatValues(view.alpha, targetAlpha)
+         // Set the dim for both the view and the layout
+@@ -160,7 +174,11 @@ class UdfpsHelper(
+
+     fun addDimLayer() {
+         brightnessToAlpha()
+-        windowManager.addView(view, dimLayoutParams)
++        try {
++            windowManager.addView(view, dimLayoutParams)
++        } catch (e: Exception) {
++            Log.w(TAG, "Failed to add dim layer view", e)
++        }
+         displayManager.registerDisplayListener(
+             displayListener,
+             null,
+@@ -168,7 +186,14 @@ class UdfpsHelper(
+     }
+
+     fun removeDimLayer() {
+-        windowManager.removeView(view)
++        alphaAnimator.cancel()
++        if (view.isAttachedToWindow) {
++            try {
++                windowManager.removeView(view)
++            } catch (e: IllegalArgumentException) {
++                Log.w(TAG, "UDFPS dim layer was already removed", e)
++            }
++        }
+         displayManager.unregisterDisplayListener(displayListener)
+     }
+
+@@ -195,15 +220,32 @@ class UdfpsHelper(
+         }
+     }
+
++    private var isShadeTouchable: Boolean = false
++
++    private var isFingerDown: Boolean = false
+
++    fun setFingerDown(fingerDown: Boolean) {
++        if (!isKeyguard || isFingerDown == fingerDown) {
++            return
++        }
++        isFingerDown = fingerDown
++        updateDimLayerVisibility()
++    }
+
++    private fun updateDimLayerVisibility() {
++        view.isVisible = isShadeTouchable || isFingerDown
++        if (view.isVisible) {
++            brightnessToAlpha()
++            alphaAnimator.cancel()
++            alphaAnimator.start()
++        }
++    }
+
+     private suspend fun listenForShadeTouchability(scope: CoroutineScope): Job {
+         return scope.launch {
+             shadeInteractor.isShadeTouchable.collect {
+-                view.isVisible = it
+-                if (view.isVisible) {
+-                    brightnessToAlpha()
+-                    alphaAnimator.cancel()
+-                    alphaAnimator.start()
+-                }
++                isShadeTouchable = it
++                updateDimLayerVisibility()
+             }
+         }
+     }
+--
