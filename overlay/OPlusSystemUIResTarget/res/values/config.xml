@@ -6,9 +6,11 @@
 <resources>
 
     <!-- Whether to enable framework dimming for UDFPS -->
-    <!-- The vendor OFP driver owns the dim/HBM state. Framework dimming adds a
-         DIM_LAYER property during every keyguard transition, which makes the
-         panel enter HBM and visibly flash to full brightness on lock/unlock. -->
-    <bool name="config_udfpsFrameworkDimming">false</bool>
+    <!-- The panel uses global HBM (no local HBM). Framework dimming composites a
+         full-screen dim layer via SurfaceFlinger that keeps the area outside the
+         sensor at current brightness while the sensor circle reaches full HBM.
+         Works complementary with HAL-level PANEL_IOCTL_SET_DIMLAYER_HBM for
+         dual-layer defense against brightness spikes. -->
+    <bool name="config_udfpsFrameworkDimming">true</bool>
 
 </resources>
