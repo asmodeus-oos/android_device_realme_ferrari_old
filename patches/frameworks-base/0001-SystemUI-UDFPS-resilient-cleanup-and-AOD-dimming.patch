@@ -19,50 +19,16 @@ Subject: [PATCH] SystemUI: UDFPS resilient cleanup, AOD dim layer visibility, an
    AOD content completely dark.
 
 ---
- .../systemui/biometrics/UdfpsController.java  |  8 ++++++
- .../biometrics/UdfpsControllerOverlay.kt      | 10 +++++++
+ .../biometrics/UdfpsControllerOverlay.kt      |  6 +++++-
  .../systemui/biometrics/UdfpsHelper.kt        | 27 +++++++++++++++----
- 3 files changed, 40 insertions(+), 5 deletions(-)
+ 2 files changed, 28 insertions(+), 5 deletions(-)
 
-diff --git a/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java b/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java
-index b563dcc..8291fca 100644
---- a/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java
-+++ b/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java
-@@ -1144,6 +1144,9 @@ public class UdfpsController implements DozeReceiver, Dumpable {
-         }
-         mOnFingerDown = true;
-         mUdfpsOverlayInteractor.setFingerDown(true);
-+        if (mOverlay != null) {
-+            mOverlay.setFingerDown(true);
-+        }
-         mFingerprintManager.onPointerDown(requestId, mSensorProps.sensorId, pointerId, x, y,
-                 minor, major, orientation, time, gestureStart, isAod);
-
-@@ -1232,6 +1235,9 @@ public class UdfpsController implements DozeReceiver, Dumpable {
-         }
-         mOnFingerDown = false;
-         mUdfpsOverlayInteractor.setFingerDown(false);
-+        if (mOverlay != null) {
-+            mOverlay.setFingerDown(false);
-+        }
-
-         if (mUseMtkGhbmDimming && mOverlay != null) {
-             View hbmView = mOverlay.getHbmView();
 diff --git a/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsControllerOverlay.kt b/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsControllerOverlay.kt
 index e92134a..6218fca 100644
 --- a/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsControllerOverlay.kt
 +++ b/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsControllerOverlay.kt
-@@ -132,6 +132,10 @@ constructor(
-         null
-     }
-
-+    fun setFingerDown(fingerDown: Boolean) {
-+        udfpsHelper?.setFingerDown(fingerDown)
-+    }
-
-     private val useMtkGhbmDimming = context.resources.getBoolean(
-         com.android.systemui.res.R.bool.config_udfpsMtkGhbmDimming
 @@ -490,7 +494,11 @@ constructor(
+
                  if (Build.IS_DEBUGGABLE) {
                      Log.d(TAG, "removing view=$this")
                  }
