@@ -187,4 +187,16 @@ index e82134a..9218fca 100644
              }
          }
      }
---
+diff --git a/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsSurfaceView.java b/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsSurfaceView.java
+index a123456..b654321 100644
+--- a/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsSurfaceView.java
++++ b/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsSurfaceView.java
+@@ -41,7 +41,7 @@ public class UdfpsSurfaceView extends SurfaceView implements SurfaceHolder.Callback {
+     /**
+      * Notifies {@link UdfpsView} when to enable GHBM illumination.
+      */
+-    interface GhbmIlluminationListener {
++    public interface GhbmIlluminationListener {
+         /**
+          * @param surface the surface for which GHBM should be enabled.
+          * @param onDisplayConfigured a runnable that should be run after GHBM is enabled.
