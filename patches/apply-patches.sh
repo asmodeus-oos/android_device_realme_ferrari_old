@@ -41,6 +41,9 @@ apply_patches() {
 
     cd "$target_dir"
 
+    # Abort any leftover failed git am state
+    git am --abort 2>/dev/null || true
+
     local applied=0
     local skipped=0
 
@@ -55,8 +58,20 @@ apply_patches() {
         fi
 
         echo "  APPLYING: $patch_name"
-        git am --3way "$patch"
-        applied=$((applied + 1))
+        if git am --3way "$patch" 2>/dev/null; then
+            applied=$((applied + 1))
+        elif git apply --ignore-whitespace --whitespace=nowarn "$patch" 2>/dev/null; then
+            git add -u .
+            git commit -m "Apply $patch_name" --no-gpg-sign 2>/dev/null || true
+            applied=$((applied + 1))
+        elif patch -p1 --no-backup-if-mismatch < "$patch" 2>/dev/null; then
+            git add -u .
+            git commit -m "Apply $patch_name" --no-gpg-sign 2>/dev/null || true
+            applied=$((applied + 1))
+        else
+            echo "  WARN: Failed to apply $patch_name cleanly"
+            git am --abort 2>/dev/null || true
+        fi
     done
 
     echo "  Done: $applied applied, $skipped skipped"
